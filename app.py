@@ -1,25 +1,27 @@
 import gradio as gr
 from transformers import pipeline
 
-# 🌷 Use a factual model instead of GPT-2
-qa_pipeline = pipeline("question-answering", model="deepset/roberta-base-squad2")
+# 🌷 Load pretrained models from Hugging Face
+generator = pipeline("text-generation", model="gpt2")
 summarizer = pipeline("summarization", model="sshleifer/distilbart-cnn-12-6")
 
-# 🌼 Functions
-def answer_question(prompt, max_tokens, temperature):
-    context = """
-    Butterflies are insects belonging to the order Lepidoptera. 
-    They have six legs, two antennae, and four wings covered in scales.
-    They undergo a life cycle that includes egg, larva (caterpillar), pupa, and adult stages.
-    """
-    result = qa_pipeline(question=prompt, context=context)
-    return result["answer"]
+# 🌸 Define the two main functions
+def generate_text(prompt, max_tokens, temperature):
+    """Generate text using GPT-2."""
+    output = generator(
+        prompt,
+        max_new_tokens=int(max_tokens),
+        temperature=float(temperature),
+        do_sample=True
+    )
+    return output[0]["generated_text"]
 
 def summarize_text(text):
+    """Summarize text using DistilBART."""
     summary = summarizer(text, max_length=150, min_length=40, do_sample=False)
     return summary[0]["summary_text"]
 
-# 🌸 App UI
+# 🌼 Create Gradio Interface
 with gr.Blocks(
     theme=gr.themes.Soft(primary_hue="pink"),
     css="""
@@ -36,11 +38,6 @@ with gr.Blocks(
             text-shadow: 0 0 8px rgba(222,95,138,0.4);
         }
 
-        p {
-            text-align: center;
-            color: #4e3b4e;
-        }
-
         .helper-box {
             background: rgba(255, 235, 242, 0.96);
             border-radius: 18px;
@@ -51,10 +48,6 @@ with gr.Blocks(
             line-height: 1.6;
         }
 
-        .helper-box h3 { color: #df6e93; text-align: center; }
-        .helper-box b { color: #d85a84; }
-        .helper-box i { color: #c14474; font-weight: 600; }
-
         label { color: #4a2f4b !important; font-weight: 600; }
 
         .gr-textbox textarea {
@@ -63,14 +56,12 @@ with gr.Blocks(
             color: #3d2f3f;
         }
 
-        /* Taller output box */
         #response-box textarea {
-            min-height: 180px !important;
+            min-height: 200px !important;
             background-color: #fff0f7 !important;
             border-radius: 12px !important;
             padding: 10px !important;
             font-size: 1em !important;
-            line-height: 1.5 !important;
             color: #3d2f3f !important;
             box-shadow: inset 0 0 6px rgba(240, 150, 180, 0.25);
         }
@@ -88,7 +79,6 @@ with gr.Blocks(
             box-shadow: 0 0 10px rgba(233,123,160,0.4);
         }
 
-        /* Tabs readable */
         .tab-nav > button { color: #4a2f4b !important; font-weight: 600; }
         .tab-nav > button.selected {
             color: #e97ba0 !important;
@@ -97,33 +87,34 @@ with gr.Blocks(
     """
 ) as app:
 
+    # 🌸 Header
     gr.Markdown("<h1>🌸 AI Assistant</h1>")
-    gr.Markdown("<p>✨ Your friendly helper for Chat Generation & Text Summarization ✨</p>")
+    gr.Markdown("<p style='text-align:center;'>✨ Generate or Summarize Text using Pretrained Hugging Face Models ✨</p>")
 
+    # 🧁 Info Box
     gr.HTML("""
         <div class="helper-box">
-            <h3>🧁 How to Use This App</h3>
-            <p><b>💖 Enter your prompt:</b> Ask a question or request a short response — e.g., “How many legs does a butterfly have?”</p>
-            <p><b>🎀 Max Tokens:</b> Controls response length (used internally).</p>
-            <p><b>🌡️ Temperature:</b> Controls randomness — lower = more precise, higher = more creative.</p>
-            <p>✨ Try experimenting to see how the AI’s personality changes!</p>
+            <h3>💡 How It Works</h3>
+            <p>Choose between <b>text generation</b> or <b>text summarization</b> below!</p>
+            <ul>
+                <li><b>Generation:</b> Type any prompt and let the model continue it creatively.</li>
+                <li><b>Summarization:</b> Paste a long paragraph and get a shorter summary.</li>
+            </ul>
         </div>
     """)
 
-    # 💬 Chat / Q&A tab
-    with gr.Tab("💬 Chat Generation"):
-        with gr.Group():
-            prompt = gr.Textbox(label="💖 Enter your prompt:")
-            max_tokens = gr.Slider(50, 500, value=150, step=10, label="🎀 Max Tokens")
-            temperature = gr.Slider(0.1, 1.0, value=0.7, step=0.1, label="🌡️ Temperature")
-            chat_output = gr.Textbox(label="💬 Generated Response", lines=8, elem_id="response-box")
-            gr.Button("✨ Generate ✨").click(answer_question, [prompt, max_tokens, temperature], chat_output)
+    # 💬 Text Generation Tab
+    with gr.Tab("💬 Text Generation"):
+        prompt = gr.Textbox(label="💖 Enter your prompt:")
+        max_tokens = gr.Slider(50, 500, value=150, step=10, label="🎀 Max Tokens")
+        temperature = gr.Slider(0.1, 1.0, value=0.7, step=0.1, label="🌡️ Temperature")
+        generation_output = gr.Textbox(label="💬 Generated Response", lines=8, elem_id="response-box")
+        gr.Button("✨ Generate ✨").click(generate_text, [prompt, max_tokens, temperature], generation_output)
 
-    # 🍰 Summarization tab
+    # 🧁 Summarization Tab
     with gr.Tab("🧁 Text Summarization"):
-        with gr.Group():
-            text_input = gr.Textbox(label="📝 Paste your text:", lines=8)
-            summary_output = gr.Textbox(label="🍬 Summary", lines=8)
-            gr.Button("🎀 Summarize 🎀").click(summarize_text, [text_input], summary_output)
+        input_text = gr.Textbox(label="📝 Paste your text:", lines=8)
+        summary_output = gr.Textbox(label="🍬 Summary", lines=8, elem_id="response-box")
+        gr.Button("🎀 Summarize 🎀").click(summarize_text, [input_text], summary_output)
 
 app.launch()
