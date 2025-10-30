@@ -12,9 +12,13 @@ def generate_text(prompt, max_tokens, temperature):
         max_new_tokens=int(max_tokens),
         temperature=float(temperature),
         top_p=0.9,
-        repetition_penalty=1.5,
+        repetition_penalty=2.0,
+        do_sample=True,
+        num_return_sequences=1
     )
     return output[0]["generated_text"]
+
+
 
 # ✂️ Summarize text
 def summarize_text(text):
