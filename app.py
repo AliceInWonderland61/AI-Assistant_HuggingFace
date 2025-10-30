@@ -1,26 +1,27 @@
 import gradio as gr
 from transformers import pipeline
 
-# 🌷 Load pretrained Hugging Face models
-generator = pipeline("text-generation", model="gpt2")
+# 🌷 Load improved, instruction-tuned models for quality responses
+generator = pipeline("text2text-generation", model="google/flan-t5-base")
 summarizer = pipeline("summarization", model="sshleifer/distilbart-cnn-12-6")
 
-# 🌸 Define text generation
+# 💬 Generate creative or factual text
 def generate_text(prompt, max_tokens, temperature):
     output = generator(
         prompt,
         max_new_tokens=int(max_tokens),
         temperature=float(temperature),
-        do_sample=True
+        top_p=0.9,
+        repetition_penalty=1.5,
     )
     return output[0]["generated_text"]
 
-# 🌸 Define text summarization
+# ✂️ Summarize text
 def summarize_text(text):
     summary = summarizer(text, max_length=150, min_length=40, do_sample=False)
     return summary[0]["summary_text"]
 
-# 💖 Build the interface
+# 🌸 Build Gradio Interface
 with gr.Blocks(
     theme=gr.themes.Soft(primary_hue="pink"),
     css="""
@@ -34,23 +35,24 @@ with gr.Blocks(
             text-align: center;
             font-size: 2.5em;
             color: #8e2c4a;
-            text-shadow: 0 0 5px rgba(142,44,74,0.3);
+            text-shadow: 0 0 6px rgba(142,44,74,0.25);
         }
 
         p {
             text-align: center;
-            color: #4a1e33 !important;
+            color: #3b1f2b !important;
         }
 
+        /* Info box */
         .helper-box {
             background: #f8d7e2;
             border-radius: 18px;
             padding: 20px;
             margin: 25px auto;
             width: 85%;
-            box-shadow: 0 0 12px rgba(122, 41, 64, 0.2);
+            box-shadow: 0 0 12px rgba(122, 41, 64, 0.25);
             line-height: 1.6;
-            color: #3a1626;
+            color: #3b1f2b;
         }
 
         .helper-box h3 {
@@ -60,19 +62,20 @@ with gr.Blocks(
         }
 
         .helper-box b {
-            color: #7b1f47;
+            color: #6e1b3f;
         }
 
-        .helper-box i {
-            color: #6b143d;
-            font-weight: 600;
+        .helper-box i, .helper-box span, .helper-box li {
+            color: #3b1f2b !important;
         }
 
+        /* Labels */
         label {
             color: #4a1e33 !important;
             font-weight: 600;
         }
 
+        /* Input areas */
         .gr-textbox textarea {
             background-color: #f2c8da !important;
             border-radius: 12px !important;
@@ -89,6 +92,7 @@ with gr.Blocks(
             box-shadow: inset 0 0 6px rgba(122, 41, 64, 0.25);
         }
 
+        /* Buttons */
         .gr-button {
             background: #d76c91 !important;
             color: #2b0f1a !important;
@@ -103,8 +107,9 @@ with gr.Blocks(
             box-shadow: 0 0 8px rgba(142,44,74,0.4);
         }
 
+        /* Tabs */
         .tab-nav > button {
-            color: #4a1e33 !important;
+            color: #3b1f2b !important;
             font-weight: 600;
             background-color: transparent !important;
         }
@@ -120,21 +125,24 @@ with gr.Blocks(
     """
 ) as app:
 
-    # 🌷 Header
+    # 🌸 Title
     gr.Markdown("<h1>🌸 AI Assistant</h1>")
     gr.Markdown("<p>✨ Generate or Summarize Text using Pretrained Hugging Face Models ✨</p>")
 
-    # 🧁 Info Section
+    # 💡 Instructions Box
     gr.HTML("""
         <div class="helper-box">
             <h3>💡 How It Works</h3>
-            <p>Choose between <b>text generation</b> or <b>text summarization</b> below!</p>
+            <p style="color:#3b1f2b;">
+                Choose between <b>text generation</b> or <b>text summarization</b> below!<br>
+                This app uses improved open-source models for more natural and reliable text output.
+            </p>
             <ul>
-                <li><b>Text Generation:</b> Type any creative prompt, like <i>“Write a story about a fox who learns to paint.”</i></li>
-                <li><b>Text Summarization:</b> Paste a long article or paragraph and the AI will make it shorter and easier to read.</li>
+                <li><b>Text Generation:</b> <span>Type a creative prompt, like <i>“Write a story about a butterfly in Texas.”</i></span></li>
+                <li><b>Text Summarization:</b> <span>Paste a paragraph or article to get a clear, shorter summary.</span></li>
             </ul>
-            <p>🎀 <b>Max Tokens:</b> Controls how long the response is — more tokens = longer text.</p>
-            <p>🌡️ <b>Temperature:</b> Controls creativity — lower = logical, higher = imaginative.</p>
+            <p style="color:#3b1f2b;">🎀 <b>Max Tokens:</b> Longer responses use more tokens.</p>
+            <p style="color:#3b1f2b;">🌡️ <b>Temperature:</b> Controls creativity — lower = logical, higher = imaginative.</p>
         </div>
     """)
 
@@ -152,5 +160,5 @@ with gr.Blocks(
         summary_output = gr.Textbox(label="🍬 Summary", lines=10, elem_id="response-box")
         gr.Button("🎀 Summarize 🎀").click(summarize_text, [input_text], summary_output)
 
-# 🚀 Launch app
+# 🚀 Launch
 app.launch()
