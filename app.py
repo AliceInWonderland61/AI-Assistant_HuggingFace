@@ -19,7 +19,8 @@ def summarize_text(text):
     summary = summarizer(text, max_length=150, min_length=40, do_sample=False)
     return summary[0]['summary_text']
 
-# 🌸 Balanced Pastel Theme with Clear Labels
+
+# 💕 Final Theme with Readable Tabs
 with gr.Blocks(
     theme=gr.themes.Soft(primary_hue="pink"),
     css="""
@@ -57,7 +58,7 @@ with gr.Blocks(
             font-size: 1.05em;
         }
 
-        /* 💡 Helper Box Styling */
+        /* 💡 Helper Box */
         .helper-box {
             background: rgba(255, 235, 242, 0.96);
             border-radius: 18px;
@@ -93,18 +94,19 @@ with gr.Blocks(
             text-shadow: 0 0 3px rgba(255,255,255,0.5);
         }
 
-        /* Inputs + Sliders */
+        /* 🪞 Text Inputs */
         .gr-textbox textarea {
             background-color: #fff6fa !important;
             border-radius: 12px !important;
             color: #3d2f3f;
         }
 
+        /* 🎛️ Sliders */
         .gr-slider input[type=range]::-webkit-slider-thumb {
             background: #e97ba0;
         }
 
-        /* Buttons */
+        /* ✨ Buttons */
         .gr-button {
             background: #f49cb4 !important;
             color: white !important;
@@ -119,11 +121,29 @@ with gr.Blocks(
             box-shadow: 0 0 10px rgba(233,123,160,0.4);
         }
 
-        /* Tabs */
-        .gr-tab {
-            font-weight: bold;
-            color: #4a2f4b !important;
+        /* 🌸 Tabs Fix */
+        .gradio-tabs .tab-nav {
+            border-bottom: 2px solid rgba(233,123,160,0.3);
         }
+
+        .gradio-tabs .tab-nav button {
+            color: #4a2f4b !important;        /* inactive tabs */
+            background: transparent !important;
+            border: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .gradio-tabs .tab-nav button.selected {
+            color: #e97ba0 !important;        /* active tab text color */
+            border-bottom: 3px solid #e97ba0 !important; /* underline */
+            text-shadow: 0 0 5px rgba(233,123,160,0.4);
+        }
+
+        .gradio-tabs .tab-nav button:hover {
+            color: #de5f8a !important;
+        }
+
     """
 ) as app:
 
@@ -168,3 +188,4 @@ with gr.Blocks(
             gr.Button("🎀 Summarize 🎀").click(summarize_text, [text_input], summary_output)
 
 app.launch()
+
