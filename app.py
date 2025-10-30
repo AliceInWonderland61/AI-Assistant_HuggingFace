@@ -19,16 +19,16 @@ def summarize_text(text):
     summary = summarizer(text, max_length=150, min_length=40, do_sample=False)
     return summary[0]['summary_text']
 
-# 💕 Softer Aesthetic Theme
+# 🌸 Balanced Pastel Theme with Clear Labels
 with gr.Blocks(
     theme=gr.themes.Soft(primary_hue="pink"),
     css="""
         body {
-            background: linear-gradient(135deg, #f9e3f2, #fbe8f4, #f3d9f1);
+            background: linear-gradient(135deg, #f7e7f1, #f4ddec, #efd4e7);
             animation: gradientShift 12s ease infinite;
             background-size: 300% 300%;
             font-family: 'Poppins', sans-serif;
-            color: #4b3b44;
+            color: #3d2f3f;
         }
 
         @keyframes gradientShift {
@@ -40,8 +40,8 @@ with gr.Blocks(
         h1 {
             text-align: center;
             font-size: 2.5em;
-            color: #e0759b;
-            text-shadow: 0 0 8px rgba(224,117,155,0.4);
+            color: #de5f8a;
+            text-shadow: 0 0 8px rgba(222,95,138,0.4);
             animation: float 3s ease-in-out infinite;
         }
 
@@ -53,25 +53,58 @@ with gr.Blocks(
 
         p {
             text-align: center;
-            color: #744c61;
+            color: #4e3b4e;
             font-size: 1.05em;
         }
 
+        /* 💡 Helper Box Styling */
         .helper-box {
-            background: rgba(255, 245, 250, 0.9);
+            background: rgba(255, 235, 242, 0.96);
             border-radius: 18px;
-            padding: 18px;
+            padding: 20px;
             margin: 25px auto;
             width: 85%;
             box-shadow: 0 0 18px rgba(240, 170, 190, 0.3);
-            color: #503947;
+            color: #3d2f3f;
+            line-height: 1.6;
         }
 
         .helper-box h3 {
             text-align: center;
-            color: #e183a8;
+            color: #df6e93;
+            font-size: 1.3em;
         }
 
+        .helper-box b {
+            color: #d85a84;
+        }
+
+        .helper-box i {
+            color: #c14474;
+            font-weight: 600;
+            text-shadow: 0 0 2px rgba(255, 255, 255, 0.6);
+            font-style: italic;
+        }
+
+        /* 🩷 Fix label color visibility */
+        label, .gradio-container label, .gradio-container .label {
+            color: #4a2f4b !important;
+            font-weight: 600;
+            text-shadow: 0 0 3px rgba(255,255,255,0.5);
+        }
+
+        /* Inputs + Sliders */
+        .gr-textbox textarea {
+            background-color: #fff6fa !important;
+            border-radius: 12px !important;
+            color: #3d2f3f;
+        }
+
+        .gr-slider input[type=range]::-webkit-slider-thumb {
+            background: #e97ba0;
+        }
+
+        /* Buttons */
         .gr-button {
             background: #f49cb4 !important;
             color: white !important;
@@ -86,18 +119,10 @@ with gr.Blocks(
             box-shadow: 0 0 10px rgba(233,123,160,0.4);
         }
 
-        .gr-textbox textarea {
-            background-color: #fff6fa !important;
-            border-radius: 12px !important;
-            color: #4a3c4f;
-        }
-
+        /* Tabs */
         .gr-tab {
             font-weight: bold;
-        }
-
-        .gr-slider input[type=range]::-webkit-slider-thumb {
-            background: #e97ba0;
+            color: #4a2f4b !important;
         }
     """
 ) as app:
@@ -106,7 +131,7 @@ with gr.Blocks(
     gr.Markdown("<h1>🌸 AI Assistant</h1>")
     gr.Markdown("<p>✨ Your friendly helper for Chat Generation & Text Summarization ✨</p>")
 
-    # 💡 Helper Paragraph (Readable Version)
+    # 💡 Helper Paragraph
     gr.HTML("""
         <div class="helper-box">
             <h3>🧁 How to Use This App</h3>
