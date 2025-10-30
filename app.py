@@ -2,7 +2,7 @@ import gradio as gr
 from transformers import pipeline
 
 # 🌷 Load improved, instruction-tuned models for quality responses
-generator = pipeline("text2text-generation", model="google/flan-t5-base")
+generator = pipeline("text-generation", model="tiiuae/falcon-7b-instruct")
 summarizer = pipeline("summarization", model="sshleifer/distilbart-cnn-12-6")
 
 # 💬 Generate creative or factual text
@@ -13,10 +13,11 @@ def generate_text(prompt, max_tokens, temperature):
         temperature=float(temperature),
         top_p=0.9,
         repetition_penalty=2.0,
-        do_sample=True,
+        do_sample=True,          # 💖 enables randomness and exploration
         num_return_sequences=1
     )
     return output[0]["generated_text"]
+
 
 
 
