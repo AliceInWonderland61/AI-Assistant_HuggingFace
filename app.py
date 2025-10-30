@@ -2,7 +2,7 @@ import gradio as gr
 from transformers import pipeline
 
 # 🌷 Load improved, instruction-tuned models for quality responses
-generator = pipeline("text-generation", model="tiiuae/falcon-7b-instruct")
+generator = pipeline("text2text-generation", model="google/flan-t5-small")
 summarizer = pipeline("summarization", model="sshleifer/distilbart-cnn-12-6")
 
 # 💬 Generate creative or factual text
