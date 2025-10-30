@@ -20,7 +20,7 @@ def summarize_text(text):
     return summary[0]['summary_text']
 
 
-# 💖 Cute + Animated Gradio Interface
+# 🌸 Cute + Informative Interface
 with gr.Blocks(
     theme=gr.themes.Soft(primary_hue="pink"),
     css="""
@@ -54,14 +54,22 @@ with gr.Blocks(
         p {
             text-align: center;
             color: #e68fa3;
-            font-size: 1.1em;
-            margin-bottom: 25px;
+            font-size: 1.05em;
         }
 
-        .gradio-container {
-            border-radius: 25px !important;
-            box-shadow: 0 0 20px rgba(255, 192, 203, 0.4);
-            transition: all 0.3s ease-in-out;
+        .helper-box {
+            background: rgba(255, 240, 246, 0.8);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 20px auto;
+            width: 85%;
+            box-shadow: 0 0 15px rgba(255, 182, 193, 0.4);
+            color: #444;
+        }
+
+        .helper-box h3 {
+            text-align: center;
+            color: #ff8fab;
         }
 
         .gr-button {
@@ -86,16 +94,34 @@ with gr.Blocks(
         .gr-tab {
             font-weight: bold;
         }
-
-        .gr-slider input[type=range]::-webkit-slider-thumb {
-            background: #ff8fab;
-        }
     """
 ) as app:
 
+    # 💫 Header
     gr.Markdown("<h1>🌸 AI Assistant</h1>")
     gr.Markdown("<p>✨ Your friendly helper for Chat Generation & Text Summarization ✨</p>")
 
+    # 💡 Helper Paragraph Section
+    gr.HTML("""
+        <div class="helper-box">
+            <h3>🧁 How to Use This App</h3>
+            <p><b>💖 Enter your prompt:</b> Type anything you want the AI to respond to! 
+            You can ask questions, request creative writing, or get coding help. Example: 
+            “Write a short poem about cats and stars.”</p>
+            
+            <p><b>🎀 Max Tokens:</b> Tokens are chunks of text (like pieces of words). 
+            The more tokens you allow, the <i>longer</i> the AI’s response will be. 
+            If you pick fewer tokens, responses are shorter and faster.</p>
+            
+            <p><b>🌡️ Temperature:</b> This controls how <i>creative</i> the AI is. 
+            Lower values (like 0.2) make the response more logical and serious, 
+            while higher values (like 0.8 or 1.0) make it more fun and random!</p>
+            
+            <p>✨ Try experimenting to see how the AI’s personality changes!</p>
+        </div>
+    """)
+
+    # 🩷 Chat Generation Tab
     with gr.Tab("💬 Chat Generation"):
         with gr.Group():
             prompt = gr.Textbox(label="💖 Enter your prompt:")
@@ -104,6 +130,7 @@ with gr.Blocks(
             chat_output = gr.Textbox(label="💬 Generated Response")
             gr.Button("✨ Generate ✨").click(generate_text, [prompt, max_tokens, temperature], chat_output)
 
+    # 🍬 Summarization Tab
     with gr.Tab("🧁 Text Summarization"):
         with gr.Group():
             text_input = gr.Textbox(label="📝 Paste your text:", lines=8)
