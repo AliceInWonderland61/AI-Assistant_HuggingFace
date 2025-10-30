@@ -20,7 +20,7 @@ def summarize_text(text):
     return summary[0]['summary_text']
 
 
-# 💕 Final Theme with Readable Tabs
+# 🌷 Finalized cute + readable theme
 with gr.Blocks(
     theme=gr.themes.Soft(primary_hue="pink"),
     css="""
@@ -58,7 +58,6 @@ with gr.Blocks(
             font-size: 1.05em;
         }
 
-        /* 💡 Helper Box */
         .helper-box {
             background: rgba(255, 235, 242, 0.96);
             border-radius: 18px;
@@ -87,26 +86,22 @@ with gr.Blocks(
             font-style: italic;
         }
 
-        /* 🩷 Fix label color visibility */
         label, .gradio-container label, .gradio-container .label {
             color: #4a2f4b !important;
             font-weight: 600;
             text-shadow: 0 0 3px rgba(255,255,255,0.5);
         }
 
-        /* 🪞 Text Inputs */
         .gr-textbox textarea {
             background-color: #fff6fa !important;
             border-radius: 12px !important;
             color: #3d2f3f;
         }
 
-        /* 🎛️ Sliders */
         .gr-slider input[type=range]::-webkit-slider-thumb {
             background: #e97ba0;
         }
 
-        /* ✨ Buttons */
         .gr-button {
             background: #f49cb4 !important;
             color: white !important;
@@ -121,37 +116,37 @@ with gr.Blocks(
             box-shadow: 0 0 10px rgba(233,123,160,0.4);
         }
 
-        /* 🌸 Tabs Fix */
-        .gradio-tabs .tab-nav {
-            border-bottom: 2px solid rgba(233,123,160,0.3);
+        /* 🌸 Tabs – force dark readable text */
+        .gradio-tabs, .tab-nav, .tab-nav button, .tab-nav > button, .tab-nav > button.selected {
+            color: #4a2f4b !important;
+            background: none !important;
+            text-shadow: none !important;
         }
 
-        .gradio-tabs .tab-nav button {
-            color: #4a2f4b !important;        /* inactive tabs */
-            background: transparent !important;
-            border: none;
-            font-weight: 600;
-            transition: color 0.2s ease;
+        .tab-nav > button.selected {
+            color: #e97ba0 !important;
+            border-bottom: 3px solid #e97ba0 !important;
+            font-weight: 700 !important;
         }
 
-        .gradio-tabs .tab-nav button.selected {
-            color: #e97ba0 !important;        /* active tab text color */
-            border-bottom: 3px solid #e97ba0 !important; /* underline */
-            text-shadow: 0 0 5px rgba(233,123,160,0.4);
-        }
-
-        .gradio-tabs .tab-nav button:hover {
+        .tab-nav > button:hover {
             color: #de5f8a !important;
         }
 
+        /* ensures background of tab content isn’t bright white */
+        .tabitem {
+            background-color: rgba(255, 245, 250, 0.7) !important;
+            border-radius: 12px;
+            padding: 10px;
+        }
     """
 ) as app:
 
-    # 🌷 Header
+    # 🌸 Header
     gr.Markdown("<h1>🌸 AI Assistant</h1>")
     gr.Markdown("<p>✨ Your friendly helper for Chat Generation & Text Summarization ✨</p>")
 
-    # 💡 Helper Paragraph
+    # 💡 Helper section
     gr.HTML("""
         <div class="helper-box">
             <h3>🧁 How to Use This App</h3>
@@ -180,7 +175,7 @@ with gr.Blocks(
             chat_output = gr.Textbox(label="💬 Generated Response")
             gr.Button("✨ Generate ✨").click(generate_text, [prompt, max_tokens, temperature], chat_output)
 
-    # 🍰 Summarization
+    # 🧁 Summarization
     with gr.Tab("🧁 Text Summarization"):
         with gr.Group():
             text_input = gr.Textbox(label="📝 Paste your text:", lines=8)
@@ -188,4 +183,3 @@ with gr.Blocks(
             gr.Button("🎀 Summarize 🎀").click(summarize_text, [text_input], summary_output)
 
 app.launch()
-
